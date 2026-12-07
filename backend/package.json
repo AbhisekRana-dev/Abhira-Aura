@@ -6,8 +6,7 @@
   "description": "Abhira & Aura PostgreSQL API",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "migrate:json": "node migrations/migrate-json-to-postgres.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
