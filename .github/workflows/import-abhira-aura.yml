@@ -2,8 +2,7 @@ name: Import Abhira&Aura source
 
 on:
   push:
-    paths:
-      - ".github/workflows/import-abhira-aura.yml"
+    branches: [main]
 
 permissions:
   contents: write
