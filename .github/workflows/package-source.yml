@@ -1,0 +1,48 @@
+name: Verify and package Abhira&Aura
+
+on:
+  push:
+    paths:
+      - ".github/workflows/package-source.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hoop-heart-frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: hoop-heart-frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: hoop-heart-frontend
+        run: npm run build
+
+      - name: Check backend JavaScript syntax
+        run: node --check backend/server.js
+
+      - name: Create source ZIP (without dependencies or build output)
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          zip -qr /tmp/Abhira-Aura-main.zip . \
+            -x "./.git/*" "./.github/*" "*/node_modules/*" "*/dist/*"
+
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Abhira-Aura-source
+          path: /tmp/Abhira-Aura-main.zip
+          if-no-files-found: error
+          retention-days: 7
